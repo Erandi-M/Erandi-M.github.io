@@ -165,3 +165,190 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
   .nav__links a { font-size: .85rem; }
   .hero { padding: 56px 0; }
 }
+/* ============ THEME TOGGLE (light "daytime forest") ============ */
+body[data-theme="light"] {
+  --bg-forest:      #F3EFE4;
+  --bg-surface:     #FBF8F0;
+  --text-parchment: #1E2A22;
+  --text-muted:     #5A665C;
+  --accent-candle:  #B5761F;
+  --accent-firefly: #4E7A2A;
+  --accent-fairy:   #2A7C8C;
+  --glow-candle: 0 0 20px rgba(181,118,31,.25);
+  --glow-soft:   0 0 32px rgba(181,118,31,.1);
+}
+/* ============ LIGHT: "Daytime Forest" ============ */
+body[data-theme="light"] {
+  --bg-forest:      #EEF2E4;   /* sunlit parchment with a green cast */
+  --bg-surface:     #F7FAEF;   /* cards, lighter */
+  --text-parchment: #24301F;   /* deep forest ink */
+  --text-muted:     #5C6B52;
+  --accent-candle:  #A9791C;   /* honey gold */
+  --accent-firefly: #4C7A2E;   /* moss green */
+  --accent-fairy:   #2F7D86;   /* stream teal */
+  --glow-candle: 0 0 22px rgba(169,121,28,.22);
+  --glow-soft:   0 0 34px rgba(169,121,28,.12);
+}
+body[data-theme="light"] .nav {
+  background: rgba(238,242,228,.82);
+  border-bottom: 1px solid rgba(76,122,46,.15);
+}
+body[data-theme="light"] .nav__links a { color: var(--text-muted); }
+body[data-theme="light"] .nav__links a:hover,
+body[data-theme="light"] .nav__links a.active { color: var(--text-parchment); }
+body[data-theme="light"] .hero::before {
+  /* dappled sunlight through leaves */
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,236,170,.55) 0%, transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(180,214,140,.35) 0%, transparent 50%),
+    radial-gradient(circle, rgba(169,121,28,.12) 0%, transparent 70%);
+  filter: blur(30px);
+}
+body[data-theme="light"] .card {
+  border-color: rgba(76,122,46,.18);
+  box-shadow: 0 2px 10px rgba(36,48,31,.05);
+}
+body[data-theme="light"] .card:hover {
+  border-color: rgba(169,121,28,.45);
+  box-shadow: 0 8px 30px rgba(169,121,28,.15);
+}
+body[data-theme="light"] .tag {
+  border-color: rgba(76,122,46,.4);
+  color: var(--accent-firefly);
+}
+body[data-theme="light"] .lantern {
+  background: rgba(169,121,28,.08);
+  border-color: rgba(169,121,28,.25);
+}
+body[data-theme="light"] .hero__photo {
+  border-color: rgba(169,121,28,.45);
+  box-shadow: 0 0 36px rgba(169,121,28,.25);
+}
+body[data-theme="light"] .footer { border-top-color: rgba(76,122,46,.15); }
+body[data-theme="light"] .ctrl-btn { border-color: rgba(76,122,46,.3); }
+
+/* ============ LANGUAGE TOGGLE ============ */
+body[data-lang="es"] .lang-en { display: none; }
+body[data-lang="en"] .lang-es { display: none; }
+
+/* ============ CONTROL BAR (top-right toggles) ============ */
+.controls { display: flex; gap: 10px; align-items: center; }
+.ctrl-btn {
+  font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--text-muted);
+  border: 1px solid rgba(255,201,120,.25);
+  transition: color .25s, border-color .25s, box-shadow .25s;
+}
+.ctrl-btn:hover { color: var(--accent-candle); border-color: var(--accent-candle); box-shadow: var(--glow-candle); }
+body[data-theme="light"] .ctrl-btn { border-color: rgba(181,118,31,.3); }
+
+/* ============ AVATAR / PHOTO ============ */
+/* replace the existing .hero__inner and .hero__photo rules */
+.hero__inner { display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap; }
+.hero__text { flex: 1 1 460px; }
+.hero__photo {
+  flex: 0 0 auto;
+  width: 200px; height: 200px; border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,201,120,.4);
+  box-shadow: 0 0 40px rgba(255,201,120,.25);
+  transition: box-shadow .4s;
+  margin-top: 4px; /* nudges it level with the eyebrow baseline */
+}
+.hero__photo:hover { box-shadow: 0 0 60px rgba(255,201,120,.45); }
+@media (max-width: 720px) {
+  .hero__photo { width: 150px; height: 150px; margin-top: 0; }
+}
+
+/* ============ PROJECT IMAGE ============ */
+.card__img {
+  width: 100%; height: 170px; object-fit: cover;
+  border-radius: 10px; margin-bottom: 18px;
+  border: 1px solid rgba(255,201,120,.15);
+  transition: transform .4s, box-shadow .4s;
+}
+.card:hover .card__img { transform: scale(1.02); box-shadow: var(--glow-soft); }
+
+/* ============ TECH LOGOS ============ */
+.logos { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.logos img { height: 30px; width: auto; opacity: .85; transition: opacity .25s, transform .25s; }
+.logos img:hover { opacity: 1; transform: translateY(-2px); }
+body[data-theme="light"] .logos img { filter: none; }
+
+/* ============ CERTIFICATIONS ============ */
+.cert-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+.cert {
+  background: var(--bg-surface); border: 1px solid rgba(255,201,120,.12);
+  border-radius: var(--radius); padding: 20px 24px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: border-color .3s, box-shadow .3s;
+}
+.cert:hover { border-color: rgba(255,201,120,.4); box-shadow: var(--glow-soft); }
+.cert h4 { font-family: var(--font-display); font-size: 1.05rem; }
+.cert .mono { color: var(--text-muted); font-size: .78rem; }
+.cert a { font-family: var(--font-mono); font-size: .8rem; margin-top: 4px; }
+
+/* ============ LAST MODIFIED ============ */
+.lastmod { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); margin-top: 8px; }
+
+/* ============ BACKGROUND IMAGE HOOK (for future) ============ */
+/* To use later: add body[data-bg="image"] and point to your file.
+body[data-bg="image"] {
+  background-image: linear-gradient(rgba(11,20,16,.88), rgba(11,20,16,.88)), url("../img/forest-bg.jpg");
+  background-size: cover; background-attachment: fixed;
+}
+*/
+/* ============ FOREST SILHOUETTE LAYERS ============ */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+}
+/* far layer */
+body::before {
+  bottom: 0;
+  height: 38vh;
+  opacity: .5;
+  filter: blur(1px);
+}
+/* near layer */
+body::after {
+  bottom: 0;
+  height: 26vh;
+  opacity: .8;
+}
+
+/* dark theme */
+body[data-theme="dark"]::before { background-image: url("../img/forest-dark.svg"); opacity: .35; }
+body[data-theme="dark"]::after  { background-image: url("../img/forest-dark.svg"); opacity: .55; }
+
+/* light theme — daytime forest */
+body[data-theme="light"]::before { background-image: url("../img/forest-light.svg"); opacity: .45; }
+body[data-theme="light"]::after  { background-image: url("../img/forest-light.svg"); opacity: .7; }
+
+/* keep content above the trees */
+.nav, .hero, .section, .footer { position: relative; z-index: 2; }
+
+/* optional: canopy shadow at top in light mode */
+body[data-theme="light"] .hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(120,150,90,.18), transparent);
+  pointer-events: none;
+}
+
+/* mobile: shrink trees so they don't crowd text */
+@media (max-width: 720px) {
+  body::before { height: 28vh; opacity: .35; }
+  body::after  { height: 20vh; opacity: .6; }
+}

@@ -73,8 +73,35 @@
       ctx.fill();
     }
     while (trail.length && trail[0].life <= 0) trail.shift();
-
+    drawLeaves(t);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+    /* ---- Floating leaves (theme-aware) ---- */
+  const leafCount = window.innerWidth < 720 ? 6 : 14;
+  const leaves = Array.from({ length: leafCount }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: (Math.random() * 2 + 1) * DPR,
+    vy: (Math.random() * 0.3 + 0.15) * DPR,
+    vx: (Math.random() - 0.5) * 0.4 * DPR,
+    sway: Math.random() * Math.PI * 2,
+    swaySpeed: Math.random() * 0.02 + 0.01,
+  }));
+
+  function drawLeaves(t) {
+    const light = document.body.getAttribute('data-theme') === 'light';
+    leaves.forEach((l) => {
+      l.y += l.vy;
+      l.sway += l.swaySpeed;
+      l.x += l.vx + Math.sin(l.sway) * 0.6 * DPR;
+      if (l.y > h + 20) { l.y = -20; l.x = Math.random() * w; }
+      if (l.x < -20) l.x = w + 20;
+      if (l.x > w + 20) l.x = -20;
+      ctx.beginPath();
+      ctx.ellipse(l.x, l.y, l.r * 2.2, l.r, l.sway, 0, Math.PI * 2);
+      ctx.fillStyle = light ? 'rgba(110,143,82,.35)' : 'rgba(201,242,126,.18)';
+      ctx.fill();
+    });
+  }
 })();
